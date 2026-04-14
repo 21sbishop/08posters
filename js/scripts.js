@@ -13,7 +13,7 @@ const buildCard = (film) => {
 
     // Create image element and set src + alt using template literal
     const img = document.createElement('img');
-    img.src = `https://resources.dgmuvu.com/films/${film.episode_id}.webp`;
+    img.src = `https://resources.dgmuvu.com/films/${film.id}.webp`;
     img.alt = `${film.title} movie poster`;
 
     // Create info section
