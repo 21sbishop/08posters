@@ -1,0 +1,302 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;}
+
+/*  apply a natural box layout model to all elements  */
+* { -moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box; }
+
+/* =====================
+   CSS VARIABLES
+   ===================== */
+:root {
+    --color-bg: #0a0c14;
+    --color-surface: #13172a;
+    --color-surface-2: #1c2240;
+    --color-gold: #c9a84c;
+    --color-gold-light: #e8c96e;
+    --color-text: #e8e4d8;
+    --color-text-muted: #8a8fa8;
+    --color-border: #2a3060;
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Raleway', sans-serif;
+}
+
+/* =====================
+   BASE
+   ===================== */
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =====================
+   HEADER
+   ===================== */
+header {
+    background-color: var(--color-surface);
+    border-bottom: 2px solid var(--color-gold);
+    padding: 1.5rem 1rem;
+}
+
+.header-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-subtitle {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin: 0 0 0.25rem 0;
+}
+
+header h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    color: var(--color-text);
+    line-height: 1.1;
+}
+
+header h1 span {
+    color: var(--color-gold);
+    display: block;
+}
+
+/* =====================
+   LAYOUT BUTTONS
+   ===================== */
+.layout-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.layout-btn {
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.layout-btn img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0.6);
+}
+
+.layout-btn:hover {
+    background-color: var(--color-border);
+    border-color: var(--color-gold);
+}
+
+.layout-btn.active {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+}
+
+.layout-btn.active img {
+    filter: brightness(0) invert(1);
+}
+
+/* =====================
+   MAIN CONTENT
+   ===================== */
+main {
+    padding: 1.5rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =====================
+   GRID VIEW - SMALL: 2 columns
+   ===================== */
+#film-container.grid-view {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+#film-container.grid-view .film-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+#film-container.grid-view .film-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-gold);
+}
+
+#film-container.grid-view .film-card img {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+}
+
+#film-container.grid-view .film-info {
+    padding: 0.75rem;
+}
+
+#film-container.grid-view .film-episode {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    margin: 0 0 0.25rem 0;
+}
+
+#film-container.grid-view .film-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.2;
+}
+
+#film-container.grid-view .film-details {
+    display: none;
+}
+
+/* =====================
+   LIST VIEW
+   ===================== */
+#film-container.list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#film-container.list-view .film-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-gold);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    transition: background-color 0.2s;
+}
+
+#film-container.list-view .film-card:hover {
+    background-color: var(--color-surface-2);
+}
+
+#film-container.list-view .film-card img {
+    width: 80px;
+    min-width: 80px;
+    height: 120px;
+    object-fit: cover;
+    object-position: top;
+}
+
+#film-container.list-view .film-info {
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#film-container.list-view .film-episode {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    margin: 0 0 0.2rem 0;
+}
+
+#film-container.list-view .film-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-text);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.2;
+}
+
+#film-container.list-view .film-details {
+    display: block;
+}
+
+#film-container.list-view .film-details p {
+    margin: 0.1rem 0;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+/* =====================
+   SHARED LABEL STYLE
+   ===================== */
+.label {
+    font-weight: 600;
+    color: var(--color-gold-light);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.3rem;
+}
+
+/* =====================
+   FOOTER
+   ===================== */
+footer {
+    background-color: var(--color-surface);
+    border-top: 2px solid var(--color-gold);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-name {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0 0 0.25rem 0;
+}
+
+.footer-copy {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
